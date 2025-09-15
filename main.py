@@ -51,3 +51,7 @@ def login():
 @app.route('/loginResponse')
 def login_response():
     return render_template('login-response.html', username=session.get('username'), current_time=datetime.utcnow())
+
+@app.errorhandler(404)
+def page_not_found(e):
+    return render_template('404.html'), 404
